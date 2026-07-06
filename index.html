@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Network Status</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+ <div class="container">
+    <h1>Inventory Network Status Checker</h1>
+     <h2>MSF(Ministry of defence)</h2>
+
+     <div id="selectionContainer">
+
+    <div class="selection-row">
+
+        <select name="department[]">
+            <option>Select Department</option>
+            <option>ITC</option>
+            <option>HRD</option>
+            <option>ADMIN</option>
+            <option>CAD</option>
+            <option>SAFETY</option>
+        </select>
+
+        <select name="inventory[]">
+            <option>Select Inventory</option>
+            <option>Printer</option>
+            <option>Laptop</option>
+            <option>Desktop</option>
+            <option>Server</option>
+        </select>
+
+        <select name="ip[]">
+            <option>Select IP</option>
+            <option>192.168.1.10</option>
+            <option>192.168.1.20</option>
+            <option>192.168.1.30</option>
+        </select>
+
+    </div>
+
+</div>
+
+<br>
+
+  <div class="buttons">
+        <button type="button" onclick="addMore()">+ Add More</button>
+
+        <button type="button" onclick="checkStatus()">Check Status</button>
+    </div>
+<table border="1" width="100%" cellspacing="0">
+
+    <thead>
+
+        <tr>
+
+            <th>Department</th>
+            <th>Inventory</th>
+            <th>IP Address</th>
+            <th>Status</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody id="resultBody">
+
+    </tbody>
+
+</table>
+</div>
+   
+<script src="script.js"></script>
+</body>
+</html>
