@@ -110,6 +110,159 @@ td{
     color:red;
     font-weight:bold;
 }
+
+.pending{
+    color:#888;
+    font-style:italic;
+}
+.top-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:12px;
+    margin-bottom:24px;
+}
+
+.top-actions button{
+    width:auto;
+    padding:10px 20px;
+    font-size:15px;
+    background:#1e3c72;
+}
+
+.btn-remove{
+    width:auto!important;
+    padding:10px 14px!important;
+    font-size:14px!important;
+    background:#c0392b!important;
+}
+
+.btn-remove:hover{
+    background:#a93226!important;
+}
+
+.btn-edit{
+    width:auto!important;
+    padding:10px 12px!important;
+    font-size:13px!important;
+    background:#e0e0e0!important;
+    color:#555!important;
+    border:1px solid #ccc!important;
+}
+
+.btn-edit:hover:not(:disabled){
+    background:#c8c8c8!important;
+    color:#222!important;
+    transform:none!important;
+}
+
+.btn-edit:disabled{
+    background:#ebebeb!important;
+    color:#bbb!important;
+    cursor:not-allowed;
+    transform:none!important;
+}
+
+.btn-cancel{
+    background:#888!important;
+}
+
+.btn-cancel:hover{
+    background:#666!important;
+}
+
+input[type="text"],input[type="password"]{
+    width:100%;
+    padding:12px;
+    font-size:16px;
+    border-radius:10px;
+    border:2px solid #ddd;
+    outline:none;
+    margin-bottom:12px;
+    box-sizing:border-box;
+}
+
+input[readonly]{
+    background:#f0f0f0;
+    color:#555;
+    cursor:default;
+}
+
+.input-group{
+    display:flex;
+    align-items:center;
+}
+
+.input-group select{
+    border-radius:10px 0 0 10px;
+    border-right:none;
+    width:200px;
+}
+
+.input-group .btn-edit{
+    border-radius:0 10px 10px 0!important;
+    padding:12px 12px!important;
+    font-size:13px!important;
+    height:100%;
+}
+
+.selection-row select{
+    width:200px;
+}
+
+.selection-row input{
+    width:160px;
+    margin-bottom:0;
+}
+
+.modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.5);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.modal{
+    background:white;
+    border-radius:14px;
+    padding:32px;
+    width:360px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.modal h3{
+    font-size:22px;
+    margin-bottom:8px;
+    color:#1e3c72;
+}
+
+.modal select{
+    width:100%;
+    margin-bottom:12px;
+}
+
+.modal-buttons{
+    display:flex;
+    gap:12px;
+}
+
+.modal-buttons button{
+    flex:1;
+    padding:12px;
+    font-size:16px;
+    width:auto;
+}
+
+.error-msg{
+    color:#c0392b;
+    font-size:14px;
+    min-height:18px;
+}
+
 @media(max-width:768px){
 
     h1{

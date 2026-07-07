@@ -6,73 +6,109 @@
     <title>Inventory Network Status</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
- <div class="container">
+<div class="container">
     <h1>Inventory Network Status Checker</h1>
-     <h2>MSF(Ministry of defence)</h2>
+    <h2>MSF (Ministry of Defence)</h2>
 
-     <div id="selectionContainer">
-
-    <div class="selection-row">
-
-        <select name="department[]">
-            <option>Select Department</option>
-            <option>ITC</option>
-            <option>HRD</option>
-            <option>ADMIN</option>
-            <option>CAD</option>
-            <option>SAFETY</option>
-        </select>
-
-        <select name="inventory[]">
-            <option>Select Inventory</option>
-            <option>Printer</option>
-            <option>Laptop</option>
-            <option>Desktop</option>
-            <option>Server</option>
-        </select>
-
-        <select name="ip[]">
-            <option>Select IP</option>
-            <option>192.168.1.10</option>
-            <option>192.168.1.20</option>
-            <option>192.168.1.30</option>
-        </select>
-
+    <div class="top-actions">
+        <button onclick="openAddDept()">+ Add Department</button>
+        <button onclick="openAddInv()">+ Add Inventory</button>
     </div>
 
-</div>
+    <div id="selectionContainer"></div>
 
-<br>
-
-  <div class="buttons">
-        <button type="button" onclick="addMore()">+ Add More</button>
-
-        <button type="button" onclick="checkStatus()">Check Status</button>
+    <div class="buttons">
+        <button onclick="addRow()">+ Add Row</button>
+        <button onclick="checkStatus()">Check Status</button>
     </div>
-<table border="1" width="100%" cellspacing="0">
 
-    <thead>
-
-        <tr>
-
-            <th>Department</th>
-            <th>Inventory</th>
-            <th>IP Address</th>
-            <th>Status</th>
-
-        </tr>
-
-    </thead>
-
-    <tbody id="resultBody">
-
-    </tbody>
-
-</table>
+    <table>
+        <thead>
+            <tr>
+                <th>Department</th>
+                <th>Inventory</th>
+                <th>IP Address</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="resultBody"></tbody>
+    </table>
 </div>
-   
+
+<!-- Password Modal -->
+<div id="passwordModal" class="modal-overlay" style="display:none">
+    <div class="modal">
+        <h3>Admin Password</h3>
+        <input id="passwordInput" type="password" placeholder="Enter password" />
+        <div class="modal-buttons">
+            <button onclick="submitPassword()">Submit</button>
+            <button class="btn-cancel" onclick="cancelPassword()">Cancel</button>
+        </div>
+        <p id="passwordError" class="error-msg"></p>
+    </div>
+</div>
+
+<!-- Add Department Modal -->
+<div id="addDeptModal" class="modal-overlay" style="display:none">
+    <div class="modal">
+        <h3>Add Department</h3>
+        <input id="deptNameInput" type="text" placeholder="Department name" />
+        <div class="modal-buttons">
+            <button onclick="submitAddDept()">Create</button>
+            <button class="btn-cancel" onclick="closeModal('addDeptModal')">Cancel</button>
+        </div>
+        <p id="addDeptError" class="error-msg"></p>
+    </div>
+</div>
+
+<!-- Add Inventory Modal -->
+<div id="addInvModal" class="modal-overlay" style="display:none">
+    <div class="modal">
+        <h3>Add Inventory</h3>
+        <input id="invNameInput" type="text" placeholder="Inventory name" />
+        <input id="invIpInput" type="text" placeholder="IP Address" />
+        <select id="invDeptSelect">
+            <option value="">Select Department</option>
+        </select>
+        <div class="modal-buttons">
+            <button onclick="submitAddInv()">Create</button>
+            <button class="btn-cancel" onclick="closeModal('addInvModal')">Cancel</button>
+        </div>
+        <p id="addInvError" class="error-msg"></p>
+    </div>
+</div>
+
+<!-- Edit Department Modal -->
+<div id="editDeptModal" class="modal-overlay" style="display:none">
+    <div class="modal">
+        <h3>Edit Department</h3>
+        <input id="editDeptNameInput" type="text" placeholder="Department name" />
+        <div class="modal-buttons">
+            <button onclick="submitEditDept()">Save</button>
+            <button class="btn-cancel" onclick="closeModal('editDeptModal')">Cancel</button>
+        </div>
+        <p id="editDeptError" class="error-msg"></p>
+    </div>
+</div>
+
+<!-- Edit Inventory Modal -->
+<div id="editInvModal" class="modal-overlay" style="display:none">
+    <div class="modal">
+        <h3>Edit Inventory</h3>
+        <input id="editInvNameInput" type="text" placeholder="Inventory name" />
+        <input id="editInvIpInput" type="text" placeholder="IP Address" />
+        <select id="editInvDeptSelect">
+            <option value="">Select Department</option>
+        </select>
+        <div class="modal-buttons">
+            <button onclick="submitEditInv()">Save</button>
+            <button class="btn-cancel" onclick="closeModal('editInvModal')">Cancel</button>
+        </div>
+        <p id="editInvError" class="error-msg"></p>
+    </div>
+</div>
+
 <script src="script.js"></script>
 </body>
 </html>

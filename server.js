@@ -1,94 +1,37 @@
-const express = require("express");
-const cors = require("cors");
-const { exec } = require("child_process");
-const path = require("path"); 
-const net = require('net');
+const express = require('express');
+const cors = require('cors');
 const app = express();
-const ping = require('ping');
 
+const departmentRouter = require('./routes/department');
+const inventoryRouter = require('./routes/inventory');
+const coreRouter = require('./routes/core');
+const auth = require('./middleware/auth');
 
 app.use(cors());
 app.use(express.json());
 app.use(express.static(__dirname));
 
+app.get('/api/config', (req, res) => {
+    res.json({
+        authEnabled: process.env.AUTH_ENABLED === 'true',
+        encryptIp: process.env.ENCRYPT_IP === 'true',
+    });
+});
 
-async function pingHandler(ip) {
-    
-}
+app.use('/api/departments', auth, departmentRouter);
+app.use('/api/inventories', auth, inventoryRouter);
+app.use('/api/core', auth, coreRouter);
 
-app.post("/check-status", async (req, res) => {
+const pool = require('./db');
 
-    const devices = req.body.devices;
-    const results = [];
-
-    const pingDevice = (device) => {
-        return new Promise((resolve) => {
-
-            const ip = device.ip;
-            const isValid = net.isIP(ip);
-            if(isValid==0){
-                resolve({
-                        department: device.department,
-                        inventory: device.inventory,
-                        ip: ip,
-                        status: "REQUEST NOT VALID"
-                    });
-                console.log("request is not valid");
-                return;
-            }
-            // exec(`ping -n 1 ${ip}`, (error, stdout) => {
-            //     console.log(stdout);
-            //     if (error) {
-            //         resolve({
-            //             department: device.department,
-            //             inventory: device.inventory,
-            //             ip: ip,
-            //             status: "NOT OK"
-            //         });
-            //     } else {
-            //         resolve({
-            //             department: device.department,
-            //             inventory: device.inventory,
-            //             ip: ip,
-            //             status: "OK"
-            //         });
-            //     }
-
-            // });
-            ping.promise.probe(ip, {
-                timeout: 10, // Timeout in seconds
-            }).then(res=>{
-                if (res.alive) {
-                    console.log(`Host is active! Latency: ${res.time}ms`);
-                    resolve({
-                            department: device.department,
-                            inventory: device.inventory,
-                            ip: ip,
-                            status: "OK"
-                        });
-                } else {
-                    console.log('Host is unreachable.');
-                    resolve({
-                            department: device.department,
-                            inventory: device.inventory,
-                            ip: ip,
-                            status: "NOT OK"
-                        });
-                }
-            });
-
+pool.query('SELECT 1')
+    .then(() => {
+        console.log('DB health check passed.');
+        app.listen(3000, () => {
+            console.log('Server Running on http://localhost:3000');
         });
-    };
-
-    for (const device of devices) {
-        const result = await pingDevice(device);
-        results.push(result);
-    }
-
-    res.json(results);
-
-});
-
-app.listen(3000, () => {
-    console.log("Server Running on http://localhost:3000");
-});
+    })
+    .catch((err) => {
+        console.error('DB health check failed:', err.message);
+        process.exit(1);
+    });
